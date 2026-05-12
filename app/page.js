@@ -1,13 +1,15 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
   ArrowRight, Check, Truck, Clock, Wrench, Phone, MessageCircle,
-  ShieldCheck, MapPin, Repeat, ShoppingBag, Tag, Sparkles, Zap, ChevronRight
+  ShieldCheck, MapPin, Repeat, ShoppingBag, Tag, Sparkles, Zap, ChevronRight, Expand
 } from 'lucide-react'
 import { EQUIPMENT, GALLERY, INDUSTRIES, BUSINESS } from '@/lib/equipment'
 import QuoteForm from '@/components/QuoteForm'
+import ImageLightbox from '@/components/ImageLightbox'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -20,8 +22,19 @@ const stagger = {
 }
 
 export default function HomePage() {
+  const [lightbox, setLightbox] = useState({ open: false, src: '', alt: '', caption: '' })
+  const openLightbox = (src, alt, caption) => setLightbox({ open: true, src, alt, caption })
+  const closeLightbox = () => setLightbox((s) => ({ ...s, open: false }))
+
   return (
     <div className="overflow-hidden">
+      <ImageLightbox
+        open={lightbox.open}
+        src={lightbox.src}
+        alt={lightbox.alt}
+        caption={lightbox.caption}
+        onClose={closeLightbox}
+      />
       {/* HERO */}
       <section className="relative pt-10 md:pt-16 pb-10 md:pb-24 bg-gradient-to-b from-neutral-50 to-white">
         <div className="absolute inset-0 bg-grid opacity-60 pointer-events-none" />
@@ -62,20 +75,28 @@ export default function HomePage() {
             transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="relative mt-14 mx-auto max-w-5xl"
           >
-            <div className="relative aspect-[16/10] rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-neutral-100 to-neutral-200 shadow-2xl shadow-neutral-900/10">
+            <button
+              type="button"
+              onClick={() => openLightbox(EQUIPMENT[0].image, 'Bobcat S570 Skid Steer Loader — GEM Earthmovers & Rentals', 'Bobcat S570 · Skid Steer Loader · Click image to view full size')}
+              aria-label="View full image"
+              className="relative w-full aspect-[16/10] rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-neutral-100 to-neutral-200 shadow-2xl shadow-neutral-900/10 group cursor-zoom-in"
+            >
               <img
                 src={EQUIPMENT[0].image}
                 alt="Bobcat S570 Skid Steer Loader — GEM Earthmovers & Rentals"
-                className="w-full h-full object-contain p-4 md:p-8"
+                className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700"
               />
               <div className="absolute top-6 left-6 bg-white/90 backdrop-blur-md rounded-full px-4 py-1.5 text-xs font-semibold text-neutral-900 shadow-sm">
                 Bobcat S570 · Skid Steer Loader
+              </div>
+              <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/90 backdrop-blur-md text-neutral-900 flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                <Expand className="w-4 h-4" />
               </div>
               <div className="absolute bottom-6 right-6 bg-neutral-900/95 backdrop-blur-md text-white rounded-2xl px-5 py-3 shadow-xl">
                 <div className="text-[10px] uppercase tracking-widest text-orange-400 font-semibold">Available Now</div>
                 <div className="text-sm font-medium mt-0.5">Daily · Monthly · Long-Term</div>
               </div>
-            </div>
+            </button>
           </motion.div>
         </div>
       </section>
@@ -223,26 +244,31 @@ export default function HomePage() {
           <SectionHeader eyebrow="Equipment Showcase" title="The fleet, up close." sub="Premium machines photographed at delivery condition." />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-14">
             {GALLERY.map((g, i) => (
-              <motion.div
+              <motion.button
+                type="button"
+                onClick={() => openLightbox(g.src, `${g.title} — ${g.category} — GEM Earthmovers & Rentals`, `${g.title} · ${g.category}`)}
                 key={`${g.title}-${i}`}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.5, delay: (i % 4) * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-neutral-50 to-neutral-200 shadow-sm hover:shadow-xl transition-all duration-500"
+                className="group relative aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-neutral-50 to-neutral-200 shadow-sm hover:shadow-xl transition-all duration-500 cursor-zoom-in"
               >
                 <img
                   src={g.src}
                   alt={`${g.title} — ${g.category} — GEM Earthmovers & Rentals`}
                   loading="lazy"
-                  className="w-full h-full object-contain p-3 group-hover:scale-110 transition-transform duration-700"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
+                <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md text-neutral-900 flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition">
+                  <Expand className="w-4 h-4" />
+                </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-500 text-left">
                   <p className="text-[10px] uppercase tracking-widest text-orange-400 font-semibold opacity-0 group-hover:opacity-100 transition">{g.category}</p>
                   <h3 className="text-base font-semibold text-white opacity-0 group-hover:opacity-100 transition delay-75">{g.title}</h3>
                 </div>
-              </motion.div>
+              </motion.button>
             ))}
           </div>
         </div>
