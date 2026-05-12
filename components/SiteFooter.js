@@ -58,6 +58,7 @@ export default function SiteFooter() {
               <li><Link href="/buy" className="hover:text-neutral-900">Buy Equipment</Link></li>
               <li><Link href="/sell" className="hover:text-neutral-900">Sell Equipment</Link></li>
               <li><Link href="/services" className="hover:text-neutral-900">Service & Repair</Link></li>
+              <li><Link href="/gallery" className="hover:text-neutral-900">Gallery</Link></li>
             </ul>
           </div>
         </div>
