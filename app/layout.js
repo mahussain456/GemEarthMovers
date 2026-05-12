@@ -29,7 +29,7 @@ export default function RootLayout({ children }) {
     name: 'GEM Earthmovers & Rentals',
     description:
       'Heavy construction equipment rental, buying and selling — skid steer loaders, mini road rollers, walk behind rollers, compactors.',
-    telephone: ['+91 87903 77096', '+91 93920 33899'],
+    telephone: ['+91 90007 19996', '+91 87903 77096', '+91 93920 33899'],
     email: 'Info@gemenggworks.com',
     priceRange: '₹₹',
     address: {

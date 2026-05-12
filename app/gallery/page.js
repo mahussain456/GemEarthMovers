@@ -13,7 +13,7 @@ export default function GalleryPage() {
   }, [])
 
   const [filter, setFilter] = useState('All')
-  const [lightbox, setLightbox] = useState({ open: false, src: '', alt: '', caption: '' })
+  const [lightbox, setLightbox] = useState({ open: false, src: '', alt: '', title: '', category: '', description: '', features: [] })
 
   const items = filter === 'All' ? GALLERY : GALLERY.filter((g) => g.category === filter)
 
@@ -23,7 +23,10 @@ export default function GalleryPage() {
         open={lightbox.open}
         src={lightbox.src}
         alt={lightbox.alt}
-        caption={lightbox.caption}
+        title={lightbox.title}
+        category={lightbox.category}
+        description={lightbox.description}
+        features={lightbox.features}
         onClose={() => setLightbox((s) => ({ ...s, open: false }))}
       />
 
@@ -84,7 +87,10 @@ export default function GalleryPage() {
                     open: true,
                     src: g.src,
                     alt: `${g.title} — ${g.category} — GEM Earthmovers & Rentals`,
-                    caption: `${g.title} · ${g.category}`
+                    title: g.title,
+                    category: g.category,
+                    description: g.description || '',
+                    features: g.features || []
                   })
                 }
                 initial={{ opacity: 0, y: 20 }}

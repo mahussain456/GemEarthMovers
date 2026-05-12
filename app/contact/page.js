@@ -31,6 +31,7 @@ function ContactContent() {
                 <div className="text-xs uppercase tracking-widest text-neutral-500">Phone</div>
                 <a href={`tel:${BUSINESS.phone.replace(/\s/g,'')}`} className="font-semibold mt-0.5 block hover:text-orange-600 transition">{BUSINESS.phone}</a>
                 <a href={`tel:${BUSINESS.phoneAlt.replace(/\s/g,'')}`} className="text-sm text-neutral-600 hover:text-orange-600 transition block mt-0.5">{BUSINESS.phoneAlt}</a>
+                <a href={`tel:${BUSINESS.phoneAlt2.replace(/\s/g,'')}`} className="text-sm text-neutral-600 hover:text-orange-600 transition block mt-0.5">{BUSINESS.phoneAlt2}</a>
               </div>
             </div>
             <div className="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 hover:bg-white hover:shadow-md border border-transparent hover:border-black/5 transition">
@@ -39,6 +40,7 @@ function ContactContent() {
                 <div className="text-xs uppercase tracking-widest text-neutral-500">WhatsApp</div>
                 <a href={`https://wa.me/${BUSINESS.whatsapp}`} target="_blank" rel="noreferrer" className="font-semibold mt-0.5 block hover:text-emerald-700 transition">{BUSINESS.phone}</a>
                 <a href={`https://wa.me/${BUSINESS.whatsappAlt}`} target="_blank" rel="noreferrer" className="text-sm text-neutral-600 hover:text-emerald-700 transition block mt-0.5">{BUSINESS.phoneAlt}</a>
+                <a href={`https://wa.me/${BUSINESS.whatsappAlt2}`} target="_blank" rel="noreferrer" className="text-sm text-neutral-600 hover:text-emerald-700 transition block mt-0.5">{BUSINESS.phoneAlt2}</a>
               </div>
             </div>
             <a href={`mailto:${BUSINESS.email}`} className="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 hover:bg-white hover:shadow-md border border-transparent hover:border-black/5 transition group">

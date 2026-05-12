@@ -64,7 +64,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-black/5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-neutral-600">
-          <div className="flex items-start gap-2"><Phone className="w-3.5 h-3.5 mt-0.5 text-orange-500" /><div><div className="text-neutral-900 font-medium">{BUSINESS.phone}</div><div className="text-neutral-900 font-medium">{BUSINESS.phoneAlt}</div><div>24/7 site enquiry</div></div></div>
+          <div className="flex items-start gap-2"><Phone className="w-3.5 h-3.5 mt-0.5 text-orange-500" /><div><div className="text-neutral-900 font-medium">{BUSINESS.phone}</div><div className="text-neutral-900 font-medium">{BUSINESS.phoneAlt}</div><div className="text-neutral-900 font-medium">{BUSINESS.phoneAlt2}</div><div>24/7 site enquiry</div></div></div>
           <div className="flex items-start gap-2"><Mail className="w-3.5 h-3.5 mt-0.5 text-orange-500" /><div><div className="text-neutral-900 font-medium">{BUSINESS.email}</div><div>Email enquiries</div></div></div>
           <div className="flex items-start gap-2"><MapPin className="w-3.5 h-3.5 mt-0.5 text-orange-500" /><div><div className="text-neutral-900 font-medium">{BUSINESS.serviceArea}</div><div>{BUSINESS.address}</div></div></div>
           <div className="flex items-start gap-2"><Clock className="w-3.5 h-3.5 mt-0.5 text-orange-500" /><div><div className="text-neutral-900 font-medium">{BUSINESS.hours}</div><div>Sunday by appointment</div></div></div>

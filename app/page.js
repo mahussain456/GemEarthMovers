@@ -22,8 +22,8 @@ const stagger = {
 }
 
 export default function HomePage() {
-  const [lightbox, setLightbox] = useState({ open: false, src: '', alt: '', caption: '' })
-  const openLightbox = (src, alt, caption) => setLightbox({ open: true, src, alt, caption })
+  const [lightbox, setLightbox] = useState({ open: false, src: '', alt: '', title: '', category: '', description: '', features: [] })
+  const openLightbox = (src, alt, opts = {}) => setLightbox({ open: true, src, alt, title: opts.title || '', category: opts.category || '', description: opts.description || '', features: opts.features || [] })
   const closeLightbox = () => setLightbox((s) => ({ ...s, open: false }))
 
   return (
@@ -32,7 +32,10 @@ export default function HomePage() {
         open={lightbox.open}
         src={lightbox.src}
         alt={lightbox.alt}
-        caption={lightbox.caption}
+        title={lightbox.title}
+        category={lightbox.category}
+        description={lightbox.description}
+        features={lightbox.features}
         onClose={closeLightbox}
       />
       {/* HERO */}
@@ -77,7 +80,12 @@ export default function HomePage() {
           >
             <button
               type="button"
-              onClick={() => openLightbox(EQUIPMENT[0].image, 'Bobcat S570 Skid Steer Loader — GEM Earthmovers & Rentals', 'Bobcat S570 · Skid Steer Loader · Click image to view full size')}
+              onClick={() => openLightbox(EQUIPMENT[0].image, 'Bobcat S570 Skid Steer Loader — GEM Earthmovers & Rentals', {
+                title: 'Bobcat S570',
+                category: 'Skid Steer Loader',
+                description: 'Bobcat S570 is an agile mid-size skid steer loader. Perfect for site preparation, snow removal, light demolition and material handling in tight job sites.',
+                features: ['1,950 lb rated lift capacity', 'Easy operator entry', 'Selectable joystick controls', 'Strong hydraulic flow']
+              })}
               aria-label="View full image"
               className="relative w-full aspect-[16/10] rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-neutral-100 to-neutral-200 shadow-2xl shadow-neutral-900/10 group cursor-zoom-in"
             >
@@ -246,7 +254,12 @@ export default function HomePage() {
             {GALLERY.map((g, i) => (
               <motion.button
                 type="button"
-                onClick={() => openLightbox(g.src, `${g.title} — ${g.category} — GEM Earthmovers & Rentals`, `${g.title} · ${g.category}`)}
+                onClick={() => openLightbox(g.src, `${g.title} — ${g.category} — GEM Earthmovers & Rentals`, {
+                  title: g.title,
+                  category: g.category,
+                  description: g.description || '',
+                  features: g.features || []
+                })}
                 key={`${g.title}-${i}`}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -295,8 +308,9 @@ export default function HomePage() {
             </p>
 
             <div className="mt-8 space-y-4">
-              <ContactRow icon={Phone} label="Phone" value={BUSINESS.phone} href={`tel:${BUSINESS.phone.replace(/\s/g,'')}`} />
-              <ContactRow icon={Phone} label="Phone (Alt)" value={BUSINESS.phoneAlt} href={`tel:${BUSINESS.phoneAlt.replace(/\s/g,'')}`} />
+              <ContactRow icon={Phone} label="Phone (Main)" value={BUSINESS.phone} href={`tel:${BUSINESS.phone.replace(/\s/g,'')}`} />
+              <ContactRow icon={Phone} label="Phone" value={BUSINESS.phoneAlt} href={`tel:${BUSINESS.phoneAlt.replace(/\s/g,'')}`} />
+              <ContactRow icon={Phone} label="Phone" value={BUSINESS.phoneAlt2} href={`tel:${BUSINESS.phoneAlt2.replace(/\s/g,'')}`} />
               <ContactRow icon={MessageCircle} label="WhatsApp" value={BUSINESS.phone} href={`https://wa.me/${BUSINESS.whatsapp}`} />
               <ContactRow icon={MapPin} label="Address" value={BUSINESS.address} />
               <ContactRow icon={Clock} label="Hours" value={BUSINESS.hours} />
