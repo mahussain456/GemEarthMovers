@@ -43,8 +43,8 @@ export default function BuyPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {EQUIPMENT.map((eq) => (
               <div key={eq.id} className="group rounded-3xl overflow-hidden bg-white border border-black/5 hover:shadow-xl transition-all duration-500">
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img src={eq.image} alt={eq.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-neutral-100 to-neutral-200">
+                  <img src={eq.image} alt={eq.name} className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-700" />
                 </div>
                 <div className="p-6">
                   <h3 className="font-semibold text-lg">{eq.name}</h3>

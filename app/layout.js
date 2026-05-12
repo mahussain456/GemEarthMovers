@@ -62,7 +62,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className="bg-white text-neutral-900 antialiased">
         <SiteHeader />
-        <main className="pt-16">{children}</main>
+        <main className="pt-20">{children}</main>
         <SiteFooter />
         <FloatingActions />
       </body>

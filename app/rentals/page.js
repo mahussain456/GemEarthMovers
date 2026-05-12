@@ -32,7 +32,7 @@ export default function RentalsPage() {
               className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center ${i % 2 ? 'lg:[&>div:first-child]:order-2' : ''}`}
             >
               <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-gradient-to-br from-neutral-100 to-neutral-200 shadow-xl">
-                <img src={eq.image} alt={`${eq.name} for rent`} className="w-full h-full object-cover" />
+                <img src={eq.image} alt={`${eq.name} for rent`} className="w-full h-full object-contain p-6" />
               </div>
               <div>
                 <p className="eyebrow text-orange-600">{eq.tagline}</p>

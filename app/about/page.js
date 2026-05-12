@@ -20,8 +20,8 @@ export default function AboutPage() {
 
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-xl">
-            <img src={EQUIPMENT[0].image} alt="GEM Earthmovers — Bobcat S570 Skid Steer Loader" className="w-full h-full object-cover" />
+          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-xl bg-gradient-to-br from-neutral-100 to-neutral-200">
+            <img src={EQUIPMENT[0].image} alt="GEM Earthmovers — Bobcat S570 Skid Steer Loader" className="w-full h-full object-contain p-6" />
           </div>
           <div>
             <h2 className="headline text-4xl md:text-5xl text-neutral-900">Practical. Direct. Reliable.</h2>

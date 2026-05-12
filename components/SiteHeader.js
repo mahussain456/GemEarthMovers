@@ -36,12 +36,12 @@ export default function SiteHeader() {
           : 'bg-white/60 backdrop-blur-md'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group" onClick={() => setOpen(false)}>
           <img
             src={BUSINESS.logo}
             alt={BUSINESS.name}
-            className="h-10 md:h-11 w-auto object-contain"
+            className="h-12 md:h-14 w-auto object-contain"
           />
           <span className="sr-only">{BUSINESS.name}</span>
         </Link>

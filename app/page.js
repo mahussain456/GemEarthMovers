@@ -66,7 +66,7 @@ export default function HomePage() {
               <img
                 src={EQUIPMENT[0].image}
                 alt="Bobcat S570 Skid Steer Loader — GEM Earthmovers & Rentals"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain p-4 md:p-8"
               />
               <div className="absolute top-6 left-6 bg-white/90 backdrop-blur-md rounded-full px-4 py-1.5 text-xs font-semibold text-neutral-900 shadow-sm">
                 Bobcat S570 · Skid Steer Loader
@@ -229,13 +229,13 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.5, delay: (i % 4) * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative aspect-square rounded-3xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-500"
+                className="group relative aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-neutral-50 to-neutral-200 shadow-sm hover:shadow-xl transition-all duration-500"
               >
                 <img
                   src={g.src}
                   alt={`${g.title} — ${g.category} — GEM Earthmovers & Rentals`}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  className="w-full h-full object-contain p-3 group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
@@ -323,7 +323,7 @@ function EquipmentCard({ eq, index }) {
         <img
           src={eq.image}
           alt={`${eq.name} for rent — GEM Earthmovers & Rentals`}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-700"
         />
         <div className="absolute top-4 left-4 flex gap-1.5">
           {eq.daily && <Badge>Daily</Badge>}
