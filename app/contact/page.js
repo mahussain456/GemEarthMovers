@@ -27,11 +27,19 @@ function ContactContent() {
           <div className="space-y-4">
             <a href={`tel:${BUSINESS.phone.replace(/\s/g,'')}`} className="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 hover:bg-white hover:shadow-md border border-transparent hover:border-black/5 transition group">
               <div className="w-11 h-11 rounded-xl bg-neutral-900 text-white flex items-center justify-center"><Phone className="w-5 h-5" /></div>
-              <div><div className="text-xs uppercase tracking-widest text-neutral-500">Phone</div><div className="font-semibold mt-0.5 group-hover:text-orange-600 transition">{BUSINESS.phone}</div></div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-neutral-500">Phone</div>
+                <div className="font-semibold mt-0.5 group-hover:text-orange-600 transition">{BUSINESS.phone}</div>
+                <a href={`tel:${BUSINESS.phoneAlt.replace(/\s/g,'')}`} className="text-sm text-neutral-600 hover:text-orange-600 transition block mt-0.5">{BUSINESS.phoneAlt}</a>
+              </div>
             </a>
             <a href={`https://wa.me/${BUSINESS.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 hover:bg-white hover:shadow-md border border-transparent hover:border-black/5 transition group">
               <div className="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center"><MessageCircle className="w-5 h-5" /></div>
-              <div><div className="text-xs uppercase tracking-widest text-neutral-500">WhatsApp</div><div className="font-semibold mt-0.5 group-hover:text-emerald-700 transition">{BUSINESS.phone}</div></div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-neutral-500">WhatsApp</div>
+                <div className="font-semibold mt-0.5 group-hover:text-emerald-700 transition">{BUSINESS.phone}</div>
+                <a href={`https://wa.me/${BUSINESS.whatsappAlt}`} target="_blank" rel="noreferrer" className="text-sm text-neutral-600 hover:text-emerald-700 transition block mt-0.5">{BUSINESS.phoneAlt}</a>
+              </div>
             </a>
             <a href={`mailto:${BUSINESS.email}`} className="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 hover:bg-white hover:shadow-md border border-transparent hover:border-black/5 transition group">
               <div className="w-11 h-11 rounded-xl bg-orange-500 text-white flex items-center justify-center"><Mail className="w-5 h-5" /></div>
@@ -58,7 +66,7 @@ function ContactContent() {
           <div className="rounded-3xl overflow-hidden aspect-[16/7] bg-neutral-200">
             <iframe
               title="GEM Earthmovers map"
-              src="https://www.google.com/maps?q=India&output=embed"
+              src="https://www.google.com/maps?q=Budwel+Rajendra+Nagar+RangaReddy+500030+India&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}

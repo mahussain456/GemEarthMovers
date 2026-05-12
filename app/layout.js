@@ -23,10 +23,19 @@ export default function RootLayout({ children }) {
     name: 'GEM Earthmovers & Rentals',
     description:
       'Heavy construction equipment rental, buying and selling — skid steer loaders, mini road rollers, walk behind rollers, compactors.',
-    telephone: '+91 98765 43210',
-    email: 'rentals@gemearthmovers.com',
+    telephone: ['+91 87903 77096', '+91 93920 33899'],
+    email: 'Info@gemenggworks.com',
     priceRange: '₹₹',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Sy No. 449/450, Budwel',
+      addressLocality: 'Rajendra Nagar',
+      addressRegion: 'Telangana',
+      postalCode: '500030',
+      addressCountry: 'IN'
+    },
     areaServed: 'IN',
+    openingHours: 'Mo-Su 09:00-20:00',
     image: 'https://customer-assets.emergentagent.com/job_446c8aa8-1b42-4522-82ba-cc5c9f70fb5f/artifacts/duxx16za_ChatGPT%20Image%20May%2011%2C%202026%2C%2011_04_56%20PM%20%281%29.png'
   }
 

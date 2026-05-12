@@ -262,8 +262,9 @@ export default function HomePage() {
 
             <div className="mt-8 space-y-4">
               <ContactRow icon={Phone} label="Phone" value={BUSINESS.phone} href={`tel:${BUSINESS.phone.replace(/\s/g,'')}`} />
+              <ContactRow icon={Phone} label="Phone (Alt)" value={BUSINESS.phoneAlt} href={`tel:${BUSINESS.phoneAlt.replace(/\s/g,'')}`} />
               <ContactRow icon={MessageCircle} label="WhatsApp" value={BUSINESS.phone} href={`https://wa.me/${BUSINESS.whatsapp}`} />
-              <ContactRow icon={MapPin} label="Service Area" value={BUSINESS.serviceArea} />
+              <ContactRow icon={MapPin} label="Address" value={BUSINESS.address} />
               <ContactRow icon={Clock} label="Hours" value={BUSINESS.hours} />
             </div>
           </div>
@@ -271,7 +272,7 @@ export default function HomePage() {
           <div className="rounded-3xl overflow-hidden bg-neutral-200 aspect-square lg:aspect-auto lg:h-full min-h-[400px] relative">
             <iframe
               title="Service area map"
-              src="https://www.google.com/maps?q=India&output=embed"
+              src="https://www.google.com/maps?q=Budwel+Rajendra+Nagar+RangaReddy+500030+India&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0, minHeight: 400 }}
