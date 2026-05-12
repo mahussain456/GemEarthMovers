@@ -6,7 +6,7 @@ import {
   ArrowRight, Check, Truck, Clock, Wrench, Phone, MessageCircle,
   ShieldCheck, MapPin, Repeat, ShoppingBag, Tag, Sparkles, Zap, ChevronRight
 } from 'lucide-react'
-import { EQUIPMENT, INDUSTRIES, BUSINESS } from '@/lib/equipment'
+import { EQUIPMENT, GALLERY, INDUSTRIES, BUSINESS } from '@/lib/equipment'
 import QuoteForm from '@/components/QuoteForm'
 
 const fadeUp = {
@@ -221,20 +221,28 @@ export default function HomePage() {
       <section className="py-24 md:py-32 bg-neutral-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <SectionHeader eyebrow="Equipment Showcase" title="The fleet, up close." sub="Premium machines photographed at delivery condition." />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-14">
-            {EQUIPMENT.map((eq) => (
-              <div key={eq.id} className="group relative aspect-square rounded-3xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-500">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-14">
+            {GALLERY.map((g, i) => (
+              <motion.div
+                key={`${g.title}-${i}`}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ duration: 0.5, delay: (i % 4) * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative aspect-square rounded-3xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-500"
+              >
                 <img
-                  src={eq.image}
-                  alt={`${eq.name} — GEM Earthmovers & Rentals`}
+                  src={g.src}
+                  alt={`${g.title} — ${g.category} — GEM Earthmovers & Rentals`}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
-                  <p className="text-[10px] uppercase tracking-widest text-orange-400 font-semibold opacity-0 group-hover:opacity-100 transition">{eq.tagline}</p>
-                  <h3 className="text-lg font-semibold text-white opacity-0 group-hover:opacity-100 transition delay-75">{eq.name}</h3>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                  <p className="text-[10px] uppercase tracking-widest text-orange-400 font-semibold opacity-0 group-hover:opacity-100 transition">{g.category}</p>
+                  <h3 className="text-base font-semibold text-white opacity-0 group-hover:opacity-100 transition delay-75">{g.title}</h3>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
