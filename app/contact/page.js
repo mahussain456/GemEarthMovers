@@ -25,22 +25,22 @@ function ContactContent() {
       <section className="py-12">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-3 gap-10">
           <div className="space-y-4">
-            <a href={`tel:${BUSINESS.phone.replace(/\s/g,'')}`} className="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 hover:bg-white hover:shadow-md border border-transparent hover:border-black/5 transition group">
+            <div className="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 hover:bg-white hover:shadow-md border border-transparent hover:border-black/5 transition">
               <div className="w-11 h-11 rounded-xl bg-neutral-900 text-white flex items-center justify-center"><Phone className="w-5 h-5" /></div>
               <div>
                 <div className="text-xs uppercase tracking-widest text-neutral-500">Phone</div>
-                <div className="font-semibold mt-0.5 group-hover:text-orange-600 transition">{BUSINESS.phone}</div>
+                <a href={`tel:${BUSINESS.phone.replace(/\s/g,'')}`} className="font-semibold mt-0.5 block hover:text-orange-600 transition">{BUSINESS.phone}</a>
                 <a href={`tel:${BUSINESS.phoneAlt.replace(/\s/g,'')}`} className="text-sm text-neutral-600 hover:text-orange-600 transition block mt-0.5">{BUSINESS.phoneAlt}</a>
               </div>
-            </a>
-            <a href={`https://wa.me/${BUSINESS.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 hover:bg-white hover:shadow-md border border-transparent hover:border-black/5 transition group">
+            </div>
+            <div className="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 hover:bg-white hover:shadow-md border border-transparent hover:border-black/5 transition">
               <div className="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center"><MessageCircle className="w-5 h-5" /></div>
               <div>
                 <div className="text-xs uppercase tracking-widest text-neutral-500">WhatsApp</div>
-                <div className="font-semibold mt-0.5 group-hover:text-emerald-700 transition">{BUSINESS.phone}</div>
+                <a href={`https://wa.me/${BUSINESS.whatsapp}`} target="_blank" rel="noreferrer" className="font-semibold mt-0.5 block hover:text-emerald-700 transition">{BUSINESS.phone}</a>
                 <a href={`https://wa.me/${BUSINESS.whatsappAlt}`} target="_blank" rel="noreferrer" className="text-sm text-neutral-600 hover:text-emerald-700 transition block mt-0.5">{BUSINESS.phoneAlt}</a>
               </div>
-            </a>
+            </div>
             <a href={`mailto:${BUSINESS.email}`} className="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 hover:bg-white hover:shadow-md border border-transparent hover:border-black/5 transition group">
               <div className="w-11 h-11 rounded-xl bg-orange-500 text-white flex items-center justify-center"><Mail className="w-5 h-5" /></div>
               <div><div className="text-xs uppercase tracking-widest text-neutral-500">Email</div><div className="font-semibold mt-0.5 group-hover:text-orange-600 transition break-all">{BUSINESS.email}</div></div>
