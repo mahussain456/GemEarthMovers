@@ -36,15 +36,14 @@ export default function SiteHeader() {
           : 'bg-white/60 backdrop-blur-md'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 h-14 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group" onClick={() => setOpen(false)}>
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-sm shadow-sm group-hover:shadow-md transition">
-            G
-          </div>
-          <span className="font-semibold tracking-tight text-[15px] text-neutral-900">
-            {BUSINESS.shortName}
-            <span className="text-neutral-500 font-normal hidden sm:inline"> · Earthmovers & Rentals</span>
-          </span>
+          <img
+            src={BUSINESS.logo}
+            alt={BUSINESS.name}
+            className="h-10 md:h-11 w-auto object-contain"
+          />
+          <span className="sr-only">{BUSINESS.name}</span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">

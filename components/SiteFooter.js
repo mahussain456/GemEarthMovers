@@ -8,13 +8,14 @@ export default function SiteFooter() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
           <div className="col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-sm">
-                G
-              </div>
-              <span className="font-semibold tracking-tight text-neutral-900">{BUSINESS.name}</span>
-            </div>
-            <p className="text-sm text-neutral-600 max-w-sm leading-relaxed">
+            <Link href="/" className="inline-block">
+              <img
+                src={BUSINESS.logo}
+                alt={BUSINESS.name}
+                className="h-14 w-auto object-contain"
+              />
+            </Link>
+            <p className="text-sm text-neutral-600 max-w-sm leading-relaxed mt-5">
               Renting, buying, selling and servicing skid steer loaders, road rollers and
               construction equipment. Practical support for contractors and builders.
             </p>

@@ -9,10 +9,16 @@ export const metadata = {
     'Rent, buy, or sell skid steer loaders, mini road rollers, walk behind rollers, compactors, and construction equipment with flexible daily and monthly rental options.',
   keywords:
     'skid steer loader rental, mini road roller rental, walk behind roller rental, compactor rental, construction equipment rental, daily equipment rental, monthly equipment rental, used construction equipment for sale, buy and sell construction equipment',
+  icons: {
+    icon: '/gem-logo.png',
+    shortcut: '/gem-logo.png',
+    apple: '/gem-logo.png'
+  },
   openGraph: {
     title: 'GEM Earthmovers & Rentals — Reliable Construction Equipment',
     description: 'Rent, buy, sell and service skid steer loaders, rollers and compactors.',
-    type: 'website'
+    type: 'website',
+    images: ['/gem-logo.png']
   }
 }
 
@@ -36,7 +42,7 @@ export default function RootLayout({ children }) {
     },
     areaServed: 'IN',
     openingHours: 'Mo-Su 09:00-20:00',
-    image: 'https://customer-assets.emergentagent.com/job_446c8aa8-1b42-4522-82ba-cc5c9f70fb5f/artifacts/duxx16za_ChatGPT%20Image%20May%2011%2C%202026%2C%2011_04_56%20PM%20%281%29.png'
+    image: '/gem-logo.png'
   }
 
   return (
@@ -56,7 +62,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className="bg-white text-neutral-900 antialiased">
         <SiteHeader />
-        <main className="pt-14">{children}</main>
+        <main className="pt-16">{children}</main>
         <SiteFooter />
         <FloatingActions />
       </body>
