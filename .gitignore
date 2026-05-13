@@ -60,6 +60,9 @@ chainlit.md
 # Deployment
 .vercel
 
+# Local Claude Code launch config (developer-specific)
+.claude/
+
 # Data and databases
 agenthub/agents/youtube/db
 
@@ -85,6 +88,7 @@ node_modules/@next/swc-linux-arm64-gnu/next-swc.linux-arm64-gnu.node
 # Environment and credential files
 .env
 .env.*
+!.env.example
 *.env
 credentials.json
 *.pem

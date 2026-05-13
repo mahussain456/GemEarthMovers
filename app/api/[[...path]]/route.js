@@ -1,17 +1,26 @@
-import { MongoClient } from 'mongodb'
 import { v4 as uuidv4 } from 'uuid'
 import { NextResponse } from 'next/server'
 
-let client
-let db
+let mongoClient
+let mongoDb
+let mongoFailed = false
 
 async function connectToMongo() {
-  if (!client) {
-    client = new MongoClient(process.env.MONGO_URL)
-    await client.connect()
-    db = client.db(process.env.DB_NAME || 'gem_rentals')
+  if (mongoFailed || !process.env.MONGO_URL) return null
+  if (mongoDb) return mongoDb
+  try {
+    const { MongoClient } = await import('mongodb')
+    mongoClient = new MongoClient(process.env.MONGO_URL, {
+      serverSelectionTimeoutMS: 3000
+    })
+    await mongoClient.connect()
+    mongoDb = mongoClient.db(process.env.DB_NAME || 'gem_rentals')
+    return mongoDb
+  } catch (err) {
+    console.warn('[api] MongoDB unavailable. Falling back to no-op store:', err.message)
+    mongoFailed = true
+    return null
   }
-  return db
 }
 
 function handleCORS(response) {
@@ -26,19 +35,31 @@ export async function OPTIONS() {
   return handleCORS(new NextResponse(null, { status: 200 }))
 }
 
+async function persistSubmission(collection, doc) {
+  const db = await connectToMongo()
+  if (db) {
+    try {
+      await db.collection(collection).insertOne({ ...doc })
+      return { stored: 'mongodb' }
+    } catch (err) {
+      console.warn(`[api] mongo insert failed for ${collection}:`, err.message)
+    }
+  }
+  // Fallback: log the submission so the team can act on it via server logs.
+  console.log(`[api] submission(${collection}):`, JSON.stringify(doc))
+  return { stored: 'log' }
+}
+
 async function handleRoute(request, { params }) {
   const { path = [] } = params
   const route = `/${path.join('/')}`
   const method = request.method
 
   try {
-    const db = await connectToMongo()
-
     if ((route === '/' || route === '/root') && method === 'GET') {
       return handleCORS(NextResponse.json({ message: 'GEM Earthmovers & Rentals API' }))
     }
 
-    // Submit quote / contact request
     if (route === '/quote' && method === 'POST') {
       const body = await request.json()
       if (!body.name || !body.phone) {
@@ -57,15 +78,15 @@ async function handleRoute(request, { params }) {
         startDate: body.startDate || '',
         message: body.message || '',
         source: body.source || 'website',
-        createdAt: new Date()
+        createdAt: new Date().toISOString()
       }
-      await db.collection('quote_requests').insertOne(doc)
-      const { _id, ...clean } = doc
-      return handleCORS(NextResponse.json({ success: true, quote: clean }))
+      await persistSubmission('quote_requests', doc)
+      return handleCORS(NextResponse.json({ success: true, quote: doc }))
     }
 
-    // List quotes (admin/internal)
     if (route === '/quote' && method === 'GET') {
+      const db = await connectToMongo()
+      if (!db) return handleCORS(NextResponse.json([]))
       const quotes = await db.collection('quote_requests')
         .find({})
         .sort({ createdAt: -1 })
@@ -75,7 +96,6 @@ async function handleRoute(request, { params }) {
       return handleCORS(NextResponse.json(clean))
     }
 
-    // Sell equipment submission
     if (route === '/sell' && method === 'POST') {
       const body = await request.json()
       if (!body.name || !body.phone) {
@@ -95,11 +115,10 @@ async function handleRoute(request, { params }) {
         condition: body.condition || '',
         expectedPrice: body.expectedPrice || '',
         message: body.message || '',
-        createdAt: new Date()
+        createdAt: new Date().toISOString()
       }
-      await db.collection('sell_requests').insertOne(doc)
-      const { _id, ...clean } = doc
-      return handleCORS(NextResponse.json({ success: true, request: clean }))
+      await persistSubmission('sell_requests', doc)
+      return handleCORS(NextResponse.json({ success: true, request: doc }))
     }
 
     return handleCORS(NextResponse.json({ error: `Route ${route} not found` }, { status: 404 }))

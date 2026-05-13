@@ -13,7 +13,15 @@ export default function GalleryPage() {
   }, [])
 
   const [filter, setFilter] = useState('All')
-  const [lightbox, setLightbox] = useState({ open: false, src: '', alt: '', title: '', category: '', description: '', features: [] })
+  const [lightbox, setLightbox] = useState({
+    open: false,
+    src: '',
+    alt: '',
+    title: '',
+    category: '',
+    description: '',
+    features: []
+  })
 
   const items = filter === 'All' ? GALLERY : GALLERY.filter((g) => g.category === filter)
 
@@ -32,25 +40,30 @@ export default function GalleryPage() {
 
       <section className="pt-16 pb-10 bg-gradient-to-b from-neutral-50 to-white">
         <div className="max-w-6xl mx-auto px-6 lg:px-8 text-center">
-          <p className="eyebrow text-orange-600">Image Gallery</p>
+          <p className="eyebrow text-orange-600">Equipment gallery</p>
           <h1 className="headline text-5xl md:text-6xl lg:text-7xl mt-4 text-neutral-900">
             The fleet, up close.
           </h1>
           <p className="mt-6 text-lg text-neutral-600 max-w-2xl mx-auto">
-            Premium equipment photography — every machine in our rental and sales fleet. Click any image to view full size.
+            Real photos of every machine in our rental and sales inventory. Click any image for a closer look and full specs.
           </p>
         </div>
       </section>
 
-      <section className="sticky top-20 z-30 bg-white/80 backdrop-blur-xl border-y border-black/5">
+      <section
+        className="sticky top-20 z-30 bg-white/80 backdrop-blur-xl border-y border-black/5"
+        aria-label="Filter equipment gallery by category"
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-3 overflow-x-auto">
-          <div className="flex items-center gap-2 min-w-max">
+          <div className="flex items-center gap-2 min-w-max" role="tablist">
             {categories.map((c) => {
               const count = c === 'All' ? GALLERY.length : GALLERY.filter((g) => g.category === c).length
               const active = filter === c
               return (
                 <button
                   key={c}
+                  role="tab"
+                  aria-selected={active}
                   onClick={() => setFilter(c)}
                   className={`shrink-0 px-4 py-1.5 rounded-full text-[13px] font-medium transition ${
                     active
@@ -78,46 +91,50 @@ export default function GalleryPage() {
             transition={{ duration: 0.4 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
           >
-            {items.map((g, i) => (
-              <motion.button
-                type="button"
-                key={`${g.title}-${i}`}
-                onClick={() =>
-                  setLightbox({
-                    open: true,
-                    src: g.src,
-                    alt: `${g.title} — ${g.category} — GEM Earthmovers & Rentals`,
-                    title: g.title,
-                    category: g.category,
-                    description: g.description || '',
-                    features: g.features || []
-                  })
-                }
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: (i % 4) * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-neutral-50 to-neutral-200 shadow-sm hover:shadow-xl transition-all duration-500 cursor-zoom-in"
-              >
-                <img
-                  src={g.src}
-                  alt={`${g.title} — ${g.category} — GEM Earthmovers & Rentals`}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md text-neutral-900 flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition">
-                  <Expand className="w-4 h-4" />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-500 text-left">
-                  <p className="text-[10px] uppercase tracking-widest text-orange-400 font-semibold opacity-0 group-hover:opacity-100 transition">
-                    {g.category}
-                  </p>
-                  <h3 className="text-base font-semibold text-white opacity-0 group-hover:opacity-100 transition delay-75">
-                    {g.title}
-                  </h3>
-                </div>
-              </motion.button>
-            ))}
+            {items.map((g, i) => {
+              const alt = `${g.title} ${g.category.toLowerCase()} on rent from GEM Earthmovers and Rentals`
+              return (
+                <motion.button
+                  type="button"
+                  key={`${g.title}-${i}`}
+                  onClick={() =>
+                    setLightbox({
+                      open: true,
+                      src: g.src,
+                      alt,
+                      title: g.title,
+                      category: g.category,
+                      description: g.description || '',
+                      features: g.features || []
+                    })
+                  }
+                  aria-label={`View larger image of ${g.title} ${g.category}`}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: (i % 4) * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  className="group relative aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-neutral-50 to-neutral-200 shadow-sm hover:shadow-xl transition-all duration-500 cursor-zoom-in"
+                >
+                  <img
+                    src={g.src}
+                    alt={alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md text-neutral-900 flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition">
+                    <Expand className="w-4 h-4" aria-hidden />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-500 text-left">
+                    <p className="text-[10px] uppercase tracking-widest text-orange-400 font-semibold opacity-0 group-hover:opacity-100 transition">
+                      {g.category}
+                    </p>
+                    <h2 className="text-base font-semibold text-white opacity-0 group-hover:opacity-100 transition delay-75">
+                      {g.title}
+                    </h2>
+                  </div>
+                </motion.button>
+              )
+            })}
           </motion.div>
 
           {items.length === 0 && (
